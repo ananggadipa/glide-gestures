@@ -1,0 +1,1 @@
+(() => {const host=location.hostname;const repo=location.pathname.split('/').filter(Boolean)[0];if(!host.endsWith('.github.io')||!repo)return;const base='https://github.com/'+encodeURIComponent(host.slice(0,-10))+'/'+encodeURIComponent(repo);for(const a of document.querySelectorAll('[data-repo-link]')){a.href=a.dataset.repoLink==='issues'?base+'/issues':base;a.hidden=false;}})();

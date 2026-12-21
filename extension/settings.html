@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glide Gestures</title><link rel="icon" type="image/png" href="icons/icon32.png">
+<style>
+[hidden]{display:none!important}*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:#153032;background:#f0f5f4}
+header{background:#153032;color:white;padding:24px 30px}header>div,main{max-width:1200px;margin:auto}h1{font-size:25px;margin:0}h2{font-size:19px;margin:0 0 15px}h3{font-size:15px;margin:0 0 9px}
+main{padding:22px}section{background:white;padding:21px;margin-bottom:18px;border:1px solid #dce6e4;border-radius:12px}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid #ccdeda;border-radius:6px;background:white;padding:8px 10px;min-width:0}button{cursor:pointer}button:hover{background:#e4f3ef}button.primary{background:#14796e;color:white;border-color:#14796e;font-weight:600}button:disabled{opacity:.5;cursor:not-allowed}
+label{display:grid;gap:5px}label.inline{display:flex;align-items:center;gap:7px}textarea{resize:vertical;width:100%;min-height:65px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));align-items:start}.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.subtle{color:#506c6b;font-size:13px;margin:10px 0}.status{font-weight:600}
+.table{overflow:auto}table{border-collapse:collapse;width:100%;min-width:760px}th,td{text-align:left;border-bottom:1px solid #e0e9e7;padding:9px 6px}th{font-size:12px;color:#506c6b}td select{width:100%}td input{width:95px;text-transform:uppercase}.record{touch-action:none;user-select:none}.card{background:#f5f9f8;border:1px solid #dce6e4;border-radius:10px;padding:14px;margin-bottom:12px}.preview{white-space:pre-wrap;overflow-wrap:anywhere;background:#e6efed;padding:10px;border-radius:5px;font:13px monospace}
+footer{position:sticky;bottom:0;background:#153032;color:white;padding:10px 22px;display:flex;justify-content:center;align-items:center;gap:14px}.danger{color:#a53038}
+
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:52px;height:52px;border-radius:11px;flex:none}
+.gesture-editor{min-width:210px;max-width:320px}.gesture-display{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;border-color:#c8dfda;padding:6px;background:#f5faf8}.arrow-sequence{display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-height:26px}.direction-chip{display:inline-grid;place-items:center;background:#14796e;color:#fff;border-radius:5px;width:28px;height:28px;font:700 23px/1 Arial,sans-serif;box-shadow:0 1px 1px #173c3920}.gesture-edit-label,.gesture-empty{font-size:12px;color:#506c6b}.gesture-tools{padding:8px;border:1px solid #c8dfda;border-radius:8px;margin-top:5px;background:#fafdfc;display:grid;gap:8px}.direction-pad{display:flex;gap:5px}.direction-button{width:37px;height:34px;display:grid;place-items:center;padding:0;color:#14796e;font:700 23px/1 Arial,sans-serif}.direction-button:hover{background:#dff3ed}.gesture-controls{display:flex;gap:5px;flex-wrap:wrap}.gesture-controls button{padding:5px 8px;font-size:12px}.gesture-display:focus-visible,.direction-button:focus-visible{outline:2px solid #14796e;outline-offset:2px}
+
+</style></head>
+<body><header><div class="brand"><img src="icons/icon128.png" alt="" width="52" height="52"><div><h1>Glide Gestures</h1><div>Local mouse shortcuts and custom actions</div></div></div></header>
+<main>
+<section><h2>Mouse gestures</h2><p class="subtle">Choose a trigger and modifiers. Click a gesture to edit it, add arrow directions, or hold Draw and move your mouse.</p>
+<div class="table"><table><thead><tr><th>Trigger</th><th>Modifiers</th><th>Directions</th><th>Action</th><th></th></tr></thead><tbody id="bindings"></tbody></table></div><p><button id="addBinding">+ Add gesture</button></p></section>
+<section><h2>Custom actions</h2><p class="subtle">Templates: %title, %url, %domain, %selection, %date, %time, %titleEncoded, %urlEncoded, %selectionEncoded.</p><div id="customs"></div><button id="addCustom">+ Add custom action</button></section>
+<section><h2>General settings</h2><div class="grid">
+<label class="inline"><input id="trail" type="checkbox">Show gesture trail</label>
+<label>Trail color<input id="color" type="color"></label>
+<label>Direction distance (pixels)<input id="threshold" type="number" min="8" max="80"></label>
+<label class="inline"><input id="superDrag" type="checkbox">Enable Super Drag</label>
+</div><p class="subtle">Super Drag handles links, images and selected text before ordinary unmodified left-drag gestures. Disable it to use native dragging or plain left gestures instead.</p>
+<label>Excluded hostnames (one per line)<textarea id="excluded" placeholder="example.com"></textarea></label></section>
+<section><h2>Backup</h2><div class="toolbar"><button id="export">Export JSON</button><button id="import">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden><button id="reset" class="danger">Restore screenshot preset</button></div><p class="subtle">Settings stay on this device. Import and reset take effect only after saving.</p></section>
+</main><footer><button class="primary" id="save">Save settings</button><span id="status" aria-live="polite"></span></footer>
+<script src="common.js"></script><script src="settings.js"></script></body></html>
