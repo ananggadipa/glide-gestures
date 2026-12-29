@@ -19,13 +19,13 @@ footer{position:sticky;bottom:0;background:#153032;color:white;padding:10px 22px
 <main>
 <section><h2>Mouse gestures</h2><p class="subtle">Choose a trigger and modifiers. Click a gesture to edit it, add arrow directions, or hold Draw and move your mouse.</p>
 <div class="table"><table><thead><tr><th>Trigger</th><th>Modifiers</th><th>Directions</th><th>Action</th><th></th></tr></thead><tbody id="bindings"></tbody></table></div><p><button id="addBinding">+ Add gesture</button></p></section>
-<section><h2>Custom actions</h2><p class="subtle">Templates: %title, %url, %domain, %selection, %date, %time, %titleEncoded, %urlEncoded, %selectionEncoded.</p><div id="customs"></div><button id="addCustom">+ Add custom action</button></section>
+<section><h2>Custom actions</h2><p class="subtle">Templates: %title, %url, %domain, %selection, %date, %time, %titleEncoded, %urlEncoded, %selectionEncoded.</p><div id="customs"></div><div class="toolbar"><button id="addCustom">+ Add custom action</button><button id="addSearch" class="primary">+ Add search action</button></div></section>
 <section><h2>General settings</h2><div class="grid">
 <label class="inline"><input id="trail" type="checkbox">Show gesture trail</label>
 <label>Trail color<input id="color" type="color"></label>
 <label>Direction distance (pixels)<input id="threshold" type="number" min="8" max="80"></label>
 <label class="inline"><input id="superDrag" type="checkbox">Enable Super Drag</label>
-</div><p class="subtle">Super Drag handles links, images and selected text before ordinary unmodified left-drag gestures. Disable it to use native dragging or plain left gestures instead.</p>
+</div><p class="subtle">Super Drag handles links, images and selected text before ordinary unmodified left-drag gestures. A matching custom search gesture overrides Super Drag on highlighted text. Disable Super Drag to use native dragging or plain left gestures instead.</p>
 <label>Excluded hostnames (one per line)<textarea id="excluded" placeholder="example.com"></textarea></label></section>
 <section><h2>Backup</h2><div class="toolbar"><button id="export">Export JSON</button><button id="import">Import JSON</button><input type="file" id="file" accept=".json,application/json" hidden><button id="reset" class="danger">Restore screenshot preset</button></div><p class="subtle">Settings stay on this device. Import and reset take effect only after saving.</p></section>
 </main><footer><button class="primary" id="save">Save settings</button><span id="status" aria-live="polite"></span></footer>

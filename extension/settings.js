@@ -95,16 +95,45 @@
     cfg.customs.forEach((a,i)=>{
       const card=make("div");card.className="card";const row=make("div");row.className="grid";
       const preview=make("div");preview.className="preview";
-      const update=()=>preview.textContent=G.format(a.template,sample);
+      const update=()=>{
+        try{preview.textContent=a.type==="search"?G.searchURL(a.template,sample.selection):G.format(a.template,sample);}
+        catch(e){preview.textContent=e.message;}
+      };
       const name=input(a.name,v=>{a.name=v;refreshActions();});
       const active=select([["true","Foreground tab"],["false","Background tab"]],String(a.active),v=>a.active=v==="true");
-      const activeLabel=labelled("Open in",active);activeLabel.hidden=a.type!=="open";
-      const type=select([["copy","Copy formatted text"],["open","Open URL"]],a.type,v=>{a.type=v;activeLabel.hidden=v!=="open";});
-      row.append(labelled("Name",name),labelled("Action type",type),activeLabel);
+      const activeLabel=labelled("Open in",active);
       const t=make("textarea");t.value=a.template;t.addEventListener("input",()=>{a.template=t.value;update();});
-      card.append(row,labelled("Template",t),make("p","Preview using example page data"),preview,
+      const templateLabel=make("label"),templateTitle=make("span");templateLabel.append(templateTitle,t);
+      const help=make("p");help.className="subtle";
+      const previewTitle=make("p");
+      const presets=select([["","Choose a search engine"],...G.searchPresets.map(([label,url])=>[url,label])],"",v=>{
+        if(!v)return;
+        const preset=G.searchPresets.find(([,url])=>url===v);
+        if(a.name==="New action"||G.searchPresets.some(([label])=>a.name===label+" search")){
+          a.name=preset[0]+" search";name.value=a.name;refreshActions();
+        }
+        a.template=v;t.value=v;update();
+      });
+      const presetLabel=labelled("Search preset",presets);
+      function sync(){
+        const search=a.type==="search";
+        activeLabel.hidden=a.type==="copy";presetLabel.hidden=!search;
+        templateTitle.textContent=search?"Search URL":"Template";
+        t.placeholder=search?"https://www.google.com/search?q=%s":"[%title](%url)";
+        help.textContent=search?"Use %s for highlighted text. Glide automatically URL-encodes the query. Choose a preset or enter your own search URL.":"Use the template placeholders above.";
+        previewTitle.textContent=search?'Preview for selected text: “'+sample.selection+'”':"Preview using example page data";
+        presets.value=G.searchPresets.some(([,url])=>url===a.template)?a.template:"";update();
+      }
+      t.addEventListener("input",()=>{presets.value=G.searchPresets.some(([,url])=>url===a.template)?a.template:"";});
+      const type=select([["copy","Copy formatted text"],["open","Open URL"],["search","Custom search (selected text)"]],a.type,v=>{
+        a.type=v;
+        if(v==="search"){try{G.searchURL(a.template,sample.selection);}catch{a.template=G.searchPresets[0][1];t.value=a.template;}}
+        sync();
+      });
+      row.append(labelled("Name",name),labelled("Action type",type),activeLabel,presetLabel);
+      card.append(row,templateLabel,help,previewTitle,preview,
         button("Delete custom action",()=>{if(!confirm("Delete this action and any gestures assigned to it?"))return;cfg.customs.splice(i,1);cfg.bindings=cfg.bindings.filter(b=>b.action!==a.id);renderCustoms();renderBindings();}));
-      update();root.append(card);
+      sync();root.append(card);
     });
   }
   function render(){
@@ -113,6 +142,10 @@
   function collect(){return G.validate({...cfg,trail:$("trail").checked,color:$("color").value,threshold:Number($("threshold").value),superDrag:$("superDrag").checked,excluded:$("excluded").value.split(/\r?\n/)});}
   $("addBinding").onclick=()=>{cfg.bindings.push({trigger:"right",mods:"",path:"",action:"copyURL"});renderBindings(cfg.bindings.length-1);};
   $("addCustom").onclick=()=>{cfg.customs.push({id:"custom:"+crypto.randomUUID(),name:"New action",type:"copy",template:"[%title](%url)",active:true});renderCustoms();refreshActions();};
+  $("addSearch").onclick=()=>{
+    cfg.customs.push({id:"custom:"+crypto.randomUUID(),name:"Google search",type:"search",template:G.searchPresets[0][1],active:true});
+    renderCustoms();refreshActions();
+  };
   $("save").onclick=async()=>{try{const v=collect();await chrome.storage.local.set({config:v});cfg=v;render();announce("Saved.");}catch(e){announce(e.message);}};
   $("reset").onclick=()=>{if(confirm("Replace the current draft with the screenshot preset?")){cfg=G.defaults();render();announce("Preset loaded. Save to apply.");}};
   $("export").onclick=()=>{try{const blob=new Blob([JSON.stringify(collect(),null,2)],{type:"application/json"});const url=URL.createObjectURL(blob),a=make("a");a.href=url;a.download="glide-settings.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);announce("Exported.");}catch(e){announce(e.message);}};

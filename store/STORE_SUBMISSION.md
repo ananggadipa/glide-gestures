@@ -1,6 +1,6 @@
 # Chrome Web Store listing and review draft
 
-**Important:** Review the current Developer Dashboard before certifying privacy statements. This is a draft aligned with Glide Gestures v1.1.0, not a submitted or approved listing.
+**Important:** Review the current Developer Dashboard before certifying privacy statements. This is a draft aligned with Glide Gestures v1.2.0, not a submitted or approved listing.
 
 ## Listing
 
@@ -16,11 +16,12 @@ Navigate Chrome with a flick. Glide Gestures lets you assign configurable mouse 
 
 - Customize triggers using left, right, middle, auxiliary mouse buttons, modifiers, wheel and rocker gestures.
 - Create named copy templates, including the Markdown/Notion format `[%title](%url)`.
+- Create customizable selected-text search actions using editable search URL templates, with foreground or background tabs.
 - Open links and search selected text using Super Drag.
 - Adjust trail appearance and sensitivity, and exclude individual websites.
 - Import and export settings locally.
 
-Glide Gestures has no analytics, tracking scripts, advertisements, or remotely hosted executable code. Gesture recognition and settings run on your device. User-initiated searches use the default search provider; opening links or custom URLs navigates to the intended destination.
+Glide Gestures has no analytics, tracking scripts, advertisements, or remotely hosted executable code. Gesture recognition and settings run on your device. User-initiated searches use the default search provider or an explicitly configured search URL; opening links or custom URLs navigates to the intended destination.
 
 Mouse gestures run on supported webpages; Chrome-internal pages and the Chrome Web Store are restricted. Some mouse-button behavior depends on the browser.
 
@@ -53,10 +54,11 @@ The extension handles current URL/hostname, page title, selected text, link/imag
 3. Right-drag left/right to switch tabs; right-drag up to copy the URL; right-drag down to copy the title and URL in Markdown format.
 4. Open the toolbar icon to view settings. Click Edit on a binding to use arrow buttons, or use Draw. Add a named custom action and assign a gesture. Save settings.
 5. Select text and Super Drag right for a default-provider search, or drag a link right to open it in a foreground tab.
+6. Add a custom search action using a URL with %s, assign a gesture and save. Highlight text and perform the gesture to check the selected search destination and tab focus.
 
 ## Assets
 
-- **Package:** `../docs/downloads/Glide_Gestures_v1.1.0.zip` (manifest at its root).
+- **Package:** `../docs/downloads/Glide_Gestures_v1.2.0.zip` (manifest at its root).
 - **Store icon:** `icon128.png`, 128×128.
 - **Screenshots:** Capture at least one actual installed-extension screenshot at 1280×800 (preferred) or 640×400; show the gesture editor and custom action template. No unrelated browser data or personal content.
 - **Optional promotional tiles:** 440×280 small; 1400×560 marquee.

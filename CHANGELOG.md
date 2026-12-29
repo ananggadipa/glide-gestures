@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.2.0
+
+- Added named custom searches for highlighted text, including editable HTTP(S) URL templates and automatic query encoding.
+- Added search presets for Google, Google Images, Shopee Indonesia, Tokopedia, YouTube, DuckDuckGo and Bing.
+- Added foreground/background choice, search preview, and a notice for empty selections or invalid URLs.
+- Explicitly bound left-drag searches override the default Super Drag text search.
+- Kept previous settings and permissions unchanged.
+
 ## 1.1.0
 
 - Added arrow-only gesture display and clickable direction builder.

@@ -11,12 +11,12 @@ Enable GitHub Pages at **Settings → Pages → Build and deployment → Source:
 
 The site derives source and issues links from the standard GitHub Pages host. If using a custom domain, update `docs/assets/site.js` with the actual repository URL.
 
-Create a GitHub release tagged `v1.1.0`; attach the exact release ZIP from `docs/downloads/`. Do not upload personal settings, browser profiles, passwords, private keys, or tokens.
+Create a GitHub release tagged `v1.2.0`; attach the exact release ZIP from `docs/downloads/`. Do not upload personal settings, browser profiles, passwords, private keys, or tokens.
 
 ## Chrome Web Store
 
 1. Visit [Chrome Web Store Developer Dashboard](https://chrome.google.com/webstore/devconsole/). Sign in, register as a developer if needed, review the developer agreement, and pay the one-time registration fee shown at registration.
-2. Use **New item** to upload `docs/downloads/Glide_Gestures_v1.1.0.zip`.
+2. Use **New item** to upload `docs/downloads/Glide_Gestures_v1.2.0.zip`.
 3. Enter the store listing text and single-purpose description in `store/STORE_SUBMISSION.md`.
 4. Upload the icon, at least one actual installed-extension screenshot, and optional promotional images.
 5. Explain every permission; complete data disclosures and certification truthfully. Use the deployed GitHub Pages privacy policy URL.

@@ -1,4 +1,4 @@
-Glide Gestures 1.1.0
+Glide Gestures 1.2.0
 Independent clean-room Chrome extension. No original extension code, analytics, network fetch, remote code, or dependencies.
 
 INSTALL
@@ -10,9 +10,10 @@ INSTALL
 DEFAULTS
 Right drag: Left/Right = previous/next tab, Up = copy URL, Down = copy [title](URL) for Notion. Other preset gestures match the provided screenshot; pinned tabs are protected from close-other/right actions.
 Configure each binding with a trigger, modifiers, arrow icons, and action. Click the direction row to edit the sequence, add arrow buttons, undo, clear, or draw a gesture. Wheel and rocker triggers do not need directions.
-Add as many custom copy-template or HTTP(S) URL actions as needed. No executable JavaScript actions.
+Add custom copy-template, HTTP(S) URL or selected-text search actions. No executable JavaScript actions.
+For custom search, click + Add search action, choose a preset or enter an HTTP(S) search URL containing %s (e.g. https://shopee.co.id/search?keyword=%s). The selected text is automatically URL-encoded. Choose foreground/background, name the action, assign a gesture and save. Highlight text and perform the gesture. No selection means no search.
 Super Drag: links/images left or right open in background/foreground; dragging selected text left/right searches, down copies. Link LDR copies text, RDL copies URL. Image down copies image URL.
-Super Drag takes priority over unmodified left gestures on draggable content; disable it to use plain left gestures.
+Super Drag takes priority over unmodified left gestures on draggable content except matching custom searches on highlighted text; disable it to use plain left gestures.
 
 PRIVACY
 storage = local settings; sessions = restore closed tabs; clipboardWrite = copies only; search = default search provider only on command. HTTP(S) content scripts detect input in top-level pages. There is no clipboard reading, browser history scanning, telemetry, cookie access, remote JS or direct network fetch.
