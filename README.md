@@ -10,7 +10,7 @@ Glide Gestures is an independent, local-first Manifest V3 extension. Configure l
 
 Before enabling Glide Gestures, disable other mouse-gesture extensions to prevent conflicts.
 
-1. [Download v1.2.0](docs/downloads/Glide_Gestures_v1.2.0.zip).
+1. [Download v1.3.0](docs/downloads/Glide_Gestures_v1.3.0.zip).
 2. Extract it to a permanent folder.
 3. Open `chrome://extensions`, enable Developer mode, and click **Load unpacked**.
 4. Select the folder containing `manifest.json`. Click the toolbar icon to edit gestures.
@@ -60,6 +60,10 @@ Example templates:
 | YouTube | `https://www.youtube.com/results?search_query=%s` |
 
 The selected text replaces `%s` (also accepts `%query`, `%selection`, or `%selectionEncoded`) and is automatically URL-encoded. With no highlighted text, the extension shows a notice and opens no tab. A matching custom search on highlighted text overrides the built-in Super Drag text search; link/image drag behavior is unchanged. Right or middle gestures avoid most native text-selection conflicts.
+
+## Appearance
+
+Choose **System**, **Light**, or **Dark** in the settings header and click **Save settings**. System follows your operating system/browser color preference automatically. The setting applies only to the extension settings page and is included in a JSON backup.
 
 ## Privacy
 

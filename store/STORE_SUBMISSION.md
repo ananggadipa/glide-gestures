@@ -1,6 +1,6 @@
 # Chrome Web Store listing and review draft
 
-**Important:** Review the current Developer Dashboard before certifying privacy statements. This is a draft aligned with Glide Gestures v1.2.0, not a submitted or approved listing.
+**Important:** Review the current Developer Dashboard before certifying privacy statements. This is a draft aligned with Glide Gestures v1.3.0, not a submitted or approved listing.
 
 ## Listing
 
@@ -18,7 +18,7 @@ Navigate Chrome with a flick. Glide Gestures lets you assign configurable mouse 
 - Create named copy templates, including the Markdown/Notion format `[%title](%url)`.
 - Create customizable selected-text search actions using editable search URL templates, with foreground or background tabs.
 - Open links and search selected text using Super Drag.
-- Adjust trail appearance and sensitivity, and exclude individual websites.
+- Adjust trail appearance and sensitivity, choose light/dark/system settings appearance, and exclude individual websites.
 - Import and export settings locally.
 
 Glide Gestures has no analytics, tracking scripts, advertisements, or remotely hosted executable code. Gesture recognition and settings run on your device. User-initiated searches use the default search provider or an explicitly configured search URL; opening links or custom URLs navigates to the intended destination.
@@ -58,7 +58,7 @@ The extension handles current URL/hostname, page title, selected text, link/imag
 
 ## Assets
 
-- **Package:** `../docs/downloads/Glide_Gestures_v1.2.0.zip` (manifest at its root).
+- **Package:** `../docs/downloads/Glide_Gestures_v1.3.0.zip` (manifest at its root).
 - **Store icon:** `icon128.png`, 128×128.
 - **Screenshots:** Capture at least one actual installed-extension screenshot at 1280×800 (preferred) or 640×400; show the gesture editor and custom action template. No unrelated browser data or personal content.
 - **Optional promotional tiles:** 440×280 small; 1400×560 marquee.

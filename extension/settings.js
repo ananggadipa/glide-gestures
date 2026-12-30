@@ -136,10 +136,12 @@
       sync();root.append(card);
     });
   }
+  function applyTheme(theme){document.documentElement.dataset.theme=theme;$("theme").value=theme;}
   function render(){
-    $("trail").checked=cfg.trail;$("color").value=cfg.color;$("threshold").value=cfg.threshold;$("superDrag").checked=cfg.superDrag;$("excluded").value=cfg.excluded.join("\n");renderBindings();renderCustoms();
+    applyTheme(cfg.theme);$("trail").checked=cfg.trail;$("color").value=cfg.color;$("threshold").value=cfg.threshold;$("superDrag").checked=cfg.superDrag;$("excluded").value=cfg.excluded.join("\n");renderBindings();renderCustoms();
   }
-  function collect(){return G.validate({...cfg,trail:$("trail").checked,color:$("color").value,threshold:Number($("threshold").value),superDrag:$("superDrag").checked,excluded:$("excluded").value.split(/\r?\n/)});}
+  function collect(){return G.validate({...cfg,theme:$("theme").value,trail:$("trail").checked,color:$("color").value,threshold:Number($("threshold").value),superDrag:$("superDrag").checked,excluded:$("excluded").value.split(/\r?\n/)});}
+  $("theme").onchange=()=>{cfg.theme=$("theme").value;applyTheme(cfg.theme);announce("Appearance preview. Save settings to keep it.");};
   $("addBinding").onclick=()=>{cfg.bindings.push({trigger:"right",mods:"",path:"",action:"copyURL"});renderBindings(cfg.bindings.length-1);};
   $("addCustom").onclick=()=>{cfg.customs.push({id:"custom:"+crypto.randomUUID(),name:"New action",type:"copy",template:"[%title](%url)",active:true});renderCustoms();refreshActions();};
   $("addSearch").onclick=()=>{

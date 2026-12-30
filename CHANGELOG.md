@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.0
+
+- Added Light, Dark, and System appearance modes for the extension settings.
+- System appearance follows the browser/OS color preference. Changes preview immediately and persist after saving.
+- Theme preference is included in settings backups; older configurations migrate without changing gestures or custom actions.
+- No changes to browser permissions or website appearance.
+
 ## 1.2.0
 
 - Added named custom searches for highlighted text, including editable HTTP(S) URL templates and automatic query encoding.

@@ -21,7 +21,7 @@
     duplicate:"Duplicate tab", pin:"Toggle pin", mute:"Toggle mute"
   };
   const defaults = () => ({
-    version:1, trail:true, color:"#00a896", threshold:22, superDrag:true, excluded:[],
+    version:1, theme:"system", trail:true, color:"#00a896", threshold:22, superDrag:true, excluded:[],
     customs:[{id:"custom:notion",name:"Notion",type:"copy",template:"[%title](%url)",active:true}],
     bindings:[
       ["L","prev"],["R","next"],["U","copyURL"],["D","custom:notion"],
@@ -98,7 +98,8 @@
     if(!/^#[0-9a-fA-F]{6}$/.test(input.color)) throw Error("Invalid trail color.");
     const excluded=Array.isArray(input.excluded)?input.excluded.map(s=>String(s).trim().toLowerCase()).filter(Boolean):[];
     if(excluded.some(s=>!/^[a-z0-9.-]+$/.test(s))) throw Error("Excluded sites must be hostnames without https:// or paths.");
-    return {version:1,trail:!!input.trail,color:input.color,threshold,superDrag:!!input.superDrag,excluded,bindings,customs};
+    const theme=["system","light","dark"].includes(input.theme)?input.theme:"system";
+    return {version:1,theme,trail:!!input.trail,color:input.color,threshold,superDrag:!!input.superDrag,excluded,bindings,customs};
   }
   globalThis.Glide={triggers,drag,modifiers,actions,defaults,normPath,normMods,eventMods,key,arrows,step,actionName,format,searchURL,searchPresets,validate};
 })();
